@@ -1,0 +1,85 @@
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compra - Mini Conveniência</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Mini Conveniência — Pedido</h1>
+
+
+<form id="pedidoForm">
+<label>Nome:<br><input type="text" id="nome" required></label><br>
+<label>Telefone:<br><input type="tel" id="telefone" required></label><br>
+<label>E-mail:<br><input type="email" id="email"></label><br>
+
+
+<label>Item:<br>
+<select id="item" required>
+<option value="">Selecione</option>
+<option value="agua">Água</option>
+<option value="refrigerante">Refrigerante</option>
+<option value="salgadinho">Salgadinho</option>
+<option value="cigarros">Cigarros</option>
+<option value="sanduiche">Sanduíche</option>
+</select>
+</label><br>
+
+
+<label>Quantidade:<br><input type="number" id="quantidade" min="1" value="1" required></label><br>
+
+
+<label>Pagamento:<br>
+<input type="radio" name="pagamento" value="dinheiro" checked> Dinheiro
+<input type="radio" name="pagamento" value="cartao"> Cartão
+<input type="radio" name="pagamento" value="pix"> PIX
+</label><br>
+
+
+<label>Observações:<br><textarea id="observacoes" rows="3"></textarea></label><br>
+
+
+<button type="submit">Enviar</button>
+<button type="reset">Limpar</button>
+</form>
+
+
+<p id="mensagem"></p>
+
+
+<script>
+document.getElementById('pedidoForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById('nome').value;
+  const telefone = document.getElementById('telefone').value;
+  const email = document.getElementById('email').value;
+  const item = document.getElementById('item').value;
+  const quantidade = document.getElementById('quantidade').value;
+  const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
+  const observacoes = document.getElementById('observacoes').value;
+
+  const pedido = {
+    nome,
+    telefone,
+    email,
+    item,
+    quantidade,
+    pagamento,
+    observacoes
+  };
+
+  const resposta = await fetch('http://localhost:3000/pedido', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(pedido)
+  });
+
+  const resultado = await resposta.json();
+
+  document.getElementById('mensagem').textContent = resultado.mensagem || 'Pedido enviado com sucesso!';
+});
+</script>
+</body>
+</html>
